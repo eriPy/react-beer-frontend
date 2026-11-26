@@ -1,4 +1,4 @@
-import { useState, type Dispatch, type SetStateAction } from "react";
+import { useState } from "react";
 import AmberAle from "../components/AmberAle";
 import BelgianAle from "../components/BelgianAle";
 import IPA from "../components/IPA";
@@ -11,36 +11,16 @@ import Stout from "../components/Stout";
 import WheatBeer from "../components/WheatBeer";
 
 function Beer() {
-    const [lagerInformation, setLagerInformation] = useState(false);
-    const [pilsnerInformation, setPilsnerInformation] = useState(false);
-    const [paleAleInformation, setPaleAleInformation] = useState(false);
-    const [ipaInformation, setIpaInformation] = useState(false);
-    const [stoutInformation, setStoutInformation] = useState(false);
-    const [porterInformation, setPorterInformation] = useState(false);
-    const [wheatBeerInformation, setWheatBeerInformation] = useState(false);
-    const [sourInformation, setSourInformation] = useState(false);
-    const [amberAleInformation, setAmberAleInformation] = useState(false);
-    const [belgianAleInformation, setBelgianAleInformation] = useState(false);
+    // 1. Un solo estado para saber qué cerveza está seleccionada
+    const [selectedBeer, setSelectedBeer] = useState<string | null>(null);
 
-    const setters: Record<string, Dispatch<SetStateAction<boolean>>> = {
-        "lager": setLagerInformation,
-        "pilsner": setPilsnerInformation,
-        "pale ale": setPaleAleInformation,
-        "ipa": setIpaInformation,
-        "stout": setStoutInformation,
-        "porter": setPorterInformation,
-        "wheat beer": setWheatBeerInformation,
-        "sour": setSourInformation,
-        "amber ale": setAmberAleInformation,
-        "belgian ale": setBelgianAleInformation  
+    const seeInformation = (beerName: string) => {
+        setSelectedBeer(beerName);
     };
 
-    const seeInformation = (is: string) => {
-        for (const [key, setter] of Object.entries(setters)) {
-            setter(key === is ? true: false);
-        }
-    }
-
+    const closeInformation = () => {
+        setSelectedBeer(null);
+    };
 
     return (
         <main>
@@ -51,136 +31,70 @@ function Beer() {
             </header>
             <div className="about-beer">
                 <div className="beer-origin">
-                <section className="section-origin-title">
-                    <h2>
-                        The Origin of Beer
-                    </h2>
-                </section>
-                <section className="section-origin-information">
-                    <p className="origin-infomation">
-                        Beer is one of the oldest alcoholic beverages in the world. Historians believe that ancient
-                        civilizations in Mesopotamia first brewed beer over 5,000 years ago. They discovered fermentation 
-                        by chance when wet grain began to ferment naturally. Eventually, beer became an essential part 
-                        of daily life, nutrition, and culture.
-                    </p>
-                </section>
+                    <section className="section-origin-title">
+                        <h2>The Origin of Beer</h2>
+                    </section>
+                    <section className="section-origin-information">
+                        <p className="origin-infomation">
+                            Beer is one of the oldest alcoholic beverages in the world. Historians believe that ancient
+                            civilizations in Mesopotamia first brewed beer over 5,000 years ago. They discovered fermentation 
+                            by chance when wet grain began to ferment naturally. Eventually, beer became an essential part 
+                            of daily life, nutrition, and culture.
+                        </p>
+                    </section>
                 </div>
                 <div className="beer-nowadays">
-                <section className="beer-nowadays-title">
-                    <h2>
-                        Beer Nowadays
-                    </h2>
-                </section>
-                <section className="beer-nowadays-information">
-                    <p className="nowadays-information">
-                        Today, beer is a global industry with endless variety. 
-                        Craft breweries have revolutionized the market by experimenting with new 
-                        flavors and traditional techniques. 
-                        Furthermore, sustainable brewing methods and non-alcoholic options are becoming increasingly 
-                        popular among consumers worldwide.
-                    </p>
-                </section>
+                    <section className="beer-nowadays-title">
+                        <h2>Beer Nowadays</h2>
+                    </section>
+                    <section className="beer-nowadays-information">
+                        <p className="nowadays-information">
+                            Today, beer is a global industry with endless variety. 
+                            Craft breweries have revolutionized the market by experimenting with new 
+                            flavors and traditional techniques. 
+                            Furthermore, sustainable brewing methods and non-alcoholic options are becoming increasingly 
+                            popular among consumers worldwide.
+                        </p>
+                    </section>
                 </div>
                 <div className="general-information">
-                <section className="type-of-beers">
-                    <h3 className="type-of-beers-title">
-                        Type of Beers
-                    </h3>
-                    <ul className="beers-list">
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("lager")}
-                            >
-                                Lager
-                            </button>
-                            {lagerInformation && <Lager/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("pilsner")}
-                            >
-                                Pilsner
-                            </button>
-                            {pilsnerInformation && <Pilsner/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("pale ale")}
-                            >
-                                Pale Ale
-                            </button>
-                            {paleAleInformation && <PaleAle/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("ipa")}
-                            >
-                                IPA
-                            </button>
-                            {ipaInformation && <IPA/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("stout")}
-                            >
-                                Stout
-                            </button>
-                            {stoutInformation && <Stout/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("porter")}
-                            >
-                                Porter
-                            </button>
-                            {porterInformation && <Porter/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("wheat beer")}
-                            >
-                                Wheat Beer
-                            </button>
-                            {wheatBeerInformation && <WheatBeer/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("sour")}
-                            >
-                                Sour
-                            </button>
-                            {sourInformation && <Sour/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("amber ale")}
-                            >
-                                Amber Ale
-                            </button>
-                            {amberAleInformation && <AmberAle/>}
-                        </li>
-                        <li>
-                            <button 
-                                className="button-content"
-                                onClick={() => seeInformation("belgian ale")}
-                            >
-                                Belgian Ale
-                            </button>
-                            {belgianAleInformation && <BelgianAle/>}
-                        </li>
-                    </ul>
-                </section>
+                    <section className="type-of-beers">
+                        <h3 className="type-of-beers-title">Type of Beers</h3>
+                        <ul className="beers-list">
+                            {/* Los botones solo llaman a la función y no renderizan nada aquí */}
+                            <li><button className="button-content" onClick={() => seeInformation("lager")}>Lager</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("pilsner")}>Pilsner</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("pale ale")}>Pale Ale</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("ipa")}>IPA</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("stout")}>Stout</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("porter")}>Porter</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("wheat beer")}>Wheat Beer</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("sour")}>Sour</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("amber ale")}>Amber Ale</button></li>
+                            <li><button className="button-content" onClick={() => seeInformation("belgian ale")}>Belgian Ale</button></li>
+                        </ul>
+                    </section>
                 </div>
             </div>
+
+            {/* 2. AQUÍ ESTÁ LA MAGIA: El componente se renderiza FUERA de la lista, al final del main */}
+            {selectedBeer && (
+                <div className="fullscreen-beer-info">
+                    <button className="close-button" onClick={closeInformation}>X</button>
+                    
+                    {/* 3. Se muestra el componente correspondiente según el estado */}
+                    {selectedBeer === "lager" && <Lager />}
+                    {selectedBeer === "pilsner" && <Pilsner />}
+                    {selectedBeer === "pale ale" && <PaleAle />}
+                    {selectedBeer === "ipa" && <IPA />}
+                    {selectedBeer === "stout" && <Stout />}
+                    {selectedBeer === "porter" && <Porter />}
+                    {selectedBeer === "wheat beer" && <WheatBeer />}
+                    {selectedBeer === "sour" && <Sour />}
+                    {selectedBeer === "amber ale" && <AmberAle />}
+                    {selectedBeer === "belgian ale" && <BelgianAle />}
+                </div>
+            )}
         </main>
     );
 }
