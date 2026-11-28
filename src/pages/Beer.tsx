@@ -11,7 +11,6 @@ import Stout from "../components/Stout";
 import WheatBeer from "../components/WheatBeer";
 
 function Beer() {
-    // 1. Un solo estado para saber qué cerveza está seleccionada
     const [selectedBeer, setSelectedBeer] = useState<string | null>(null);
 
     const seeInformation = (beerName: string) => {
@@ -26,7 +25,7 @@ function Beer() {
         <main>
             <header>
                 <h1 className="main-title">
-                    Wellcome to Beer catalog
+                    Welcome to Beer catalog
                 </h1>
             </header>
             <div className="about-beer">
@@ -61,28 +60,73 @@ function Beer() {
                     <section className="type-of-beers">
                         <h3 className="type-of-beers-title">Type of Beers</h3>
                         <ul className="beers-list">
-                            {/* Los botones solo llaman a la función y no renderizan nada aquí */}
-                            <li><button className="button-content" onClick={() => seeInformation("lager")}>Lager</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("pilsner")}>Pilsner</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("pale ale")}>Pale Ale</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("ipa")}>IPA</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("stout")}>Stout</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("porter")}>Porter</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("wheat beer")}>Wheat Beer</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("sour")}>Sour</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("amber ale")}>Amber Ale</button></li>
-                            <li><button className="button-content" onClick={() => seeInformation("belgian ale")}>Belgian Ale</button></li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("lager")}>
+                                        Lager
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("pilsner")}>
+                                        Pilsner
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("pale ale")}>
+                                        Pale Ale
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("ipa")}>
+                                        IPA
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("stout")}>
+                                        Stout
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("porter")}>
+                                        Porter
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("wheat beer")}>
+                                        Wheat Beer
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("sour")}>
+                                        Sour
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("amber ale")}>
+                                        Amber Ale
+                                </button>
+                            </li>
+                            <li>
+                                <button 
+                                    className="button-content" onClick={() => seeInformation("belgian ale")}>
+                                        Belgian Ale
+                                </button>
+                            </li>
                         </ul>
                     </section>
                 </div>
             </div>
-
-            {/* 2. AQUÍ ESTÁ LA MAGIA: El componente se renderiza FUERA de la lista, al final del main */}
             {selectedBeer && (
                 <div className="fullscreen-beer-info">
                     <button className="close-button" onClick={closeInformation}>X</button>
-                    
-                    {/* 3. Se muestra el componente correspondiente según el estado */}
                     {selectedBeer === "lager" && <Lager />}
                     {selectedBeer === "pilsner" && <Pilsner />}
                     {selectedBeer === "pale ale" && <PaleAle />}
